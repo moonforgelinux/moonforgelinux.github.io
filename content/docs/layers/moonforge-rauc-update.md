@@ -79,7 +79,7 @@ This walkthrough tests a full update cycle using QEMU and a local HTTP server.
 **Step 1: Build the initial image and bundle:**
 
 ```
-$ kas-container build kas/moonforge-image-full-qemux86-64.yml
+$ kas-container build kas/examples/moonforge-image-full-qemux86-64.yml
 ```
 
 **Step 2: Serve the bundle from a local HTTP server:**
