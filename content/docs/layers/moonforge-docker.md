@@ -16,7 +16,7 @@ survive reboots.
 
 - Installs the Docker engine and its dependencies into the base image.
 - Provides a custom recipe that configures Docker's data root
-  (`/var/lib/docker` → `/data/docker`) so that container images are stored on the
+  (`/var/lib/docker` → `/data/containers/docker`) so that container images are stored on the
   writable persistent partition rather than the read-only rootfs.
 - Includes `docker-compose` (the `docker compose` plugin) for multi-container
   application definitions.
@@ -76,7 +76,7 @@ $ docker compose -f /tmp/docker-compose.yml up
 Confirm that pulled images are stored on the data partition:
 
 ```
-$ ls /data/docker/image/
+$ ls /data/containers/docker/image/
 ```
 
 See: [meta-moonforge-docker on GitHub](https://github.com/moonforgelinux/meta-moonforge/blob/main/kas/include/layer/meta-moonforge-docker.yml)
