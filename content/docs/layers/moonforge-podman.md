@@ -16,8 +16,8 @@ to survive reboots of the read-only rootfs.
 ## What it does
 
 - Installs Podman and its runtime dependencies into the base image.
-- Configures Podman's storage location to `/data/containers` on the writable persistent
-  partition.
+- Configures Podman's storage location to `/data/containers/storage` on the writable
+  persistent partition.
 - Adds `ca-certificates` so that images can be pulled from public registries (Docker
   Hub, GitHub Container Registry, etc.) without additional setup.
 
