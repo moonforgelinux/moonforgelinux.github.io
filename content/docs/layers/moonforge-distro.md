@@ -14,7 +14,7 @@ be included, all other layers depend on it.
 
 - Defines the `moonforge` Yocto distribution, built on top of a Long-Term Support (LTS)
   OpenEmbedded core release.
-- Enables `read-only-rootfs` and `overlayfs-etc` distro features, making the root
+- Enables `read-only-rootfs` and `overlayfs-etc` image features, making the root
   filesystem immutable at runtime while still allowing runtime configuration changes
   (such as network settings) to persist across reboots via an overlay on the data
   partition.
