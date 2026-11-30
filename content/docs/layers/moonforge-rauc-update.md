@@ -53,16 +53,19 @@ local_conf_header:
   40_meta-moonforge-rauc-update: |
     # URL where the device will look for the latest RAUC bundle.
     RAUC_BUNDLE_URL = "https://updates.example.com/LATEST.raucb"
-    # Set to "1" to reboot immediately after a successful update.
+    # Set to "1" (default) to reboot immediately after a successful update, or "0" to disable.
     RAUC_FORCE_REBOOT_ON_UPDATE = "1"
+    # Set to "1" (default) to download the bundle to /data before installing, or "0" to stream it.
+    RAUC_DOWNLOAD_ON_UPDATE = "1"
 ```
 
 ### Configuration variables
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `RAUC_BUNDLE_URL` | Yes | Full URL to the RAUC bundle file (`.raucb`) |
-| `RAUC_FORCE_REBOOT_ON_UPDATE` | No | Set to `"1"` to reboot after a successful update |
+| `RAUC_BUNDLE_URL` | No | Full URL to the RAUC bundle file (`.raucb`) (default: `https://localhost/ota/${IMAGE_ID}/LATEST.raucb`) |
+| `RAUC_FORCE_REBOOT_ON_UPDATE` | No | Set to `"1"` to reboot after a successful update, or `"0"` to disable (default: `"1"`) |
+| `RAUC_DOWNLOAD_ON_UPDATE` | No | Set to `"1"` to download the bundle to `/data/bundle.raucb` before installing, or `"0"` to stream directly (default: `"1"`) |
 
 > **Note:** When `RAUC_FORCE_REBOOT_ON_UPDATE` is `"1"`, any application running on
 > the device will be terminated abruptly at reboot time. Applications that cannot
