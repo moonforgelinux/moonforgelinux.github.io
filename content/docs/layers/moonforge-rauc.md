@@ -56,6 +56,10 @@ header:
     - repo: meta-moonforge
       file: kas/include/layer/meta-moonforge-rauc-raspberrypi.yml
 
+local_conf_header:
+  40_meta-moonforge-distro: |
+    # Persistent data partition (4th partition when RAUC A/B slots are enabled)
+    OVERLAYFS_ETC_DEVICE = "/dev/mmcblk0p4"
   # This layer requires a RAUC specific partitioning scheme. For example:
   40_meta-moonforge-rauc-raspberrypi: |
     # Sets the description file for partitioning the image
