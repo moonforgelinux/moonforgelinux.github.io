@@ -89,7 +89,7 @@ A Moonforge build produces the following artefacts:
 
 The CVE report and SBOM are generated using standard Yocto recipes and require no
 additional tooling beyond a normal Moonforge build. The kas fragments needed for
-enabling them are located under `meta-monforge/kas/common`.
+enabling them are located under `meta-moonforge/kas/common`.
 
 ## Releases
 
