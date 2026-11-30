@@ -62,7 +62,7 @@ Set `machine` to `raspberrypi5` for the Pi 5 or `raspberrypi4-64` for the Pi 4
 |----------|----------|-------------|
 | `OVERLAYFS_ETC_DEVICE` | Yes | Persistent data partition,  `/dev/mmcblk0p3` for SD card, `/dev/mmcblk0p4` when using RAUC updates |
 | `WKS_FILE` | Yes | WKS partition layout file for Raspberry Pi |
-| `IMAGE_DATA_MIN_SIZE` | No | Minimum data partition size in KiB (default: `4096M`) |
+| `IMAGE_DATA_MIN_SIZE` | No | Minimum data partition size (default: `100M`) |
 | `machine` | Yes | `raspberrypi5` or `raspberrypi4-64` |
 
 ## Flashing the SD card
