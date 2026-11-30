@@ -35,7 +35,7 @@ cleanly separated.
 
 One of the core principles in Moonforge is that it is an **immutable OS**.
 This means, that the root filesystem is mounted read-only (`read-only-rootfs`
-distro feature).
+image feature).
 
 This has several advantages, including:
 - **Predictable behaviour**: no package manager runs on the device at runtime, so the
