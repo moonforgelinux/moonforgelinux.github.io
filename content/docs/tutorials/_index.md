@@ -61,6 +61,12 @@ Use Moonforge's GitHub actions to build and upload OS images in your CI workflow
 
 **Time:** 1–4 hours (mostly build time on first run, assuming that the self-hosted runner and storage service are already set up).
 
+### [Add Automated Testing](./testing/)
+
+Extend your CI workflow with `lab-moonforge-action` to flash and test your OS images on real hardware using Robot Framework.
+
+**Time:** 15–30 minutes (assuming the CI workflow and `dut-control` lab service are already set up).
+
 ## What you will build
 
 By the end of these tutorials you will have:
@@ -73,4 +79,4 @@ By the end of these tutorials you will have:
   partition.
 - A RAUC OTA update bundle generated automatically alongside the image.
 - A custom distro name and version visible in `/etc/os-release` on the running device.
-- A basic GitHub workflow for building and publishing your derivative images with CI.
+- A basic GitHub workflow for building, publishing, and testing your derivative images with CI.
