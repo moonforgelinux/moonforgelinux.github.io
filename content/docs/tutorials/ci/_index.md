@@ -1,7 +1,7 @@
 ---
 title: 'Continuous Integration'
 linkTitle: 'Continuous Integration'
-weight: 100
+weight: 30
 description: >
   A guide to using Moonforge's GitHub actions for Continuous Integration.
 ---

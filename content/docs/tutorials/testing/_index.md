@@ -1,7 +1,7 @@
 ---
 title: 'Automated Testing'
 linkTitle: 'Automated Testing'
-weight: 100
+weight: 40
 description: >
   A guide to testing Moonforge images on hardware in CI using lab-moonforge-action and Robot Framework.
 ---

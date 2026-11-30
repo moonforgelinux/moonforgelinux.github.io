@@ -2,7 +2,7 @@
 title: 'Create a derivative based on Moonforge'
 linkTitle: 'Create a derivative'
 description: How to create your own Moonforge-based OS image.
-weight: 100
+weight: 10
 ---
 
 This document explains how to build a custom Linux distribution based on Moonforge, for a Raspberry Pi 5.
