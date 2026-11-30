@@ -65,7 +65,7 @@ local_conf_header:
 | Variable | Required | Description |
 |----------|----------|-------------|
 | `OVERLAYFS_ETC_DEVICE` | Yes | Block device node for the persistent data partition |
-| `IMAGE_DATA_MIN_SIZE` | No | Minimum size of the data partition in KiB (default: `4096M`) |
+| `IMAGE_DATA_MIN_SIZE` | No | Minimum size of the data partition (default: `100M`) |
 
 ### Verifying the rootfs is read-only
 
