@@ -56,12 +56,14 @@ header:
       file: kas/include/layer/meta-moonforge-docker.yml
     - repo: meta-moonforge
       file: kas/include/layer/meta-moonforge-rauc.yml
+    - repo: meta-moonforge
+      file: kas/include/layer/meta-moonforge-rauc-raspberrypi.yml
 
 local_conf_header:
   20_meta-moonforge-distro: |
-    OVERLAYFS_ETC_DEVICE = "/dev/mmcblk0p3"
-  30_meta-moonforge-raspberrypi: |
-    WKS_FILE = "moonforge-image-base-raspberrypi.wks.in"
+    OVERLAYFS_ETC_DEVICE = "/dev/mmcblk0p4"
+  40_meta-moonforge-rauc-raspberrypi: |
+    WKS_FILE = "moonforge-image-rauc-raspberrypi.wks.in"
 
 repos:
   meta-moonforge:
