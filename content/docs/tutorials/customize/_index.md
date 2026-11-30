@@ -2,7 +2,7 @@
 title: 'Customizing Moonforge images'
 linkTitle: Customize it
 description: How to customize your Moonforge based image to suit your own needs.
-weight: 100
+weight: 20
 ---
 
 The Moonforge base image can be customized by adding other Yocto layers to the
