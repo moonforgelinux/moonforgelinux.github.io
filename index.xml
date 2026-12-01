@@ -19,7 +19,7 @@ be included, all other layers depend on it.&lt;/p>
 &lt;ul>
 &lt;li>Defines the &lt;code>moonforge&lt;/code> Yocto distribution, built on top of a Long-Term Support (LTS)
 OpenEmbedded core release.&lt;/li>
-&lt;li>Enables &lt;code>read-only-rootfs&lt;/code> and &lt;code>overlayfs-etc&lt;/code> distro features, making the root
+&lt;li>Enables &lt;code>read-only-rootfs&lt;/code> and &lt;code>overlayfs-etc&lt;/code> image features, making the root
 filesystem immutable at runtime while still allowing runtime configuration changes
 (such as network settings) to persist across reboots via an overlay on the data
 partition.&lt;/li>
@@ -72,7 +72,7 @@ survive reboots.&lt;/p>
 &lt;ul>
 &lt;li>Installs the Docker engine and its dependencies into the base image.&lt;/li>
 &lt;li>Provides a custom recipe that configures Docker&amp;rsquo;s data root
-(&lt;code>/var/lib/docker&lt;/code> → &lt;code>/data/docker&lt;/code>) so that container images are stored on the
+(&lt;code>/var/lib/docker&lt;/code> → &lt;code>/data/containers/docker&lt;/code>) so that container images are stored on the
 writable persistent partition rather than the read-only rootfs.&lt;/li>
 &lt;li>Includes &lt;code>docker-compose&lt;/code> (the &lt;code>docker compose&lt;/code> plugin) for multi-container
 application definitions.&lt;/li>
@@ -87,8 +87,8 @@ to survive reboots of the read-only rootfs.&lt;/p>
 &lt;h2 id="what-it-does">What it does&lt;/h2>
 &lt;ul>
 &lt;li>Installs Podman and its runtime dependencies into the base image.&lt;/li>
-&lt;li>Configures Podman&amp;rsquo;s storage location to &lt;code>/data/containers&lt;/code> on the writable persistent
-partition.&lt;/li>
+&lt;li>Configures Podman&amp;rsquo;s storage location to &lt;code>/data/containers/storage&lt;/code> on the writable
+persistent partition.&lt;/li>
 &lt;li>Adds &lt;code>ca-certificates&lt;/code> so that images can be pulled from public registries (Docker
 Hub, GitHub Container Registry, etc.) without additional setup.&lt;/li>
 &lt;/ul>
