@@ -5,7 +5,7 @@ description: An overview of best practices when using Yocto to build your distri
 date: 2026-07-17
 tags: ["moonforge", "yocto"]
 categories: ["general"]
-author: Martín Abente
+authors: ["Martín Abente"]
 ---
 
 If you've been working with the [Yocto Project](https://www.yoctoproject.org/) for a while, you already know it's the de facto standard for building custom embedded Linux distributions. What you might not know is how much the tooling around it has improved.

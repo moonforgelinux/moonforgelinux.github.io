@@ -3,7 +3,7 @@ title: "Moonforge at All Systems Go! 2026"
 date: 2026-09-22
 tags: ["conferences", "presentations", "all-systems-go"]
 categories: ["events"]
-author: Emmanuele Bassi
+authors: ["Emmanuele Bassi"]
 description: >
   Moonforge at All Systems Go! 2026, Berlin, Germany
 ---

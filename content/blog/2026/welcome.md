@@ -4,7 +4,7 @@ linkTitle: "Welcome to the official Moonforge development blog!"
 date: 2026-05-27
 tags: ["moonforge"]
 categories: ["general"]
-author: Emmanuele Bassi
+authors: ["Emmanuele Bassi"]
 description: >
   Watch this space for news, tips and tricks, and information about Moonforge.
 ---

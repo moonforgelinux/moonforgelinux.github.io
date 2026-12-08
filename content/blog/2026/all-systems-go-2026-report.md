@@ -3,7 +3,7 @@ title: "All Systems Go! 2026"
 date: 2026-10-13
 tags: ["conferences", "presentations", "all-systems-go"]
 categories: ["events"]
-author: Emmanuele Bassi
+authors: ["Emmanuele Bassi"]
 description: >
   A report on the Moonforge presentation at All Systems Go! 2026, Berlin, Germany
 ---

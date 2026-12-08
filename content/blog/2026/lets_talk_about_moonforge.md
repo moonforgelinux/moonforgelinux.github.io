@@ -4,7 +4,7 @@ linkTitle: "Let's talk about Moonforge"
 date: 2026-06-17
 tags: ["moonforge"]
 categories: ["general"]
-author: Emmanuele Bassi
+authors: ["Emmanuele Bassi"]
 description: >
   What Moonforge is, and what it does.
 ---
