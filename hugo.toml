@@ -26,6 +26,7 @@ anchor = "smart"
 tag = "tags"
 category = "categories"
 year = "year"
+author = "authors"
 
 [markup]
   [markup.tableOfContents]
