@@ -75,7 +75,7 @@ repos:
 machine: raspberrypi5
 ```
 
-Note that the configurations under *local_conf_header* are needed to adapt the base image to the Raspberry Pi 5. The numbered prefixes *30_* and *20_* are needed to ensure that these configurations take precedence over the default configurations of these layers.
+Note that the configurations under *local_conf_header* are needed to adapt the base image to the Raspberry Pi 5. The numbered prefixes *30_* and *20_* are [configuration weights](../../layers/#configuration-weights) that ensure these configurations take precedence over the default configurations of these layers.
 
 Check the [meta-moonforge](https://github.com/moonforgelinux/meta-moonforge) repository for more [examples](https://github.com/moonforgelinux/meta-moonforge/blob/main/kas/examples).
 
