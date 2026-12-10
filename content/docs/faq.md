@@ -84,9 +84,9 @@ The most common causes are:
   natively to avoid this.
 - **Network timeouts** during source fetching. Retry the build; BitBake resumes from
   where it stopped.
-- **Incorrect `local_conf_header` ordering**. Check that numbered prefixes on your
-  `local_conf_header` keys place your overrides at a higher number than the upstream
-  layer's defaults.
+- **Incorrect `local_conf_header` ordering**. Check that the
+  [configuration weights](../layers/#configuration-weights) on your `local_conf_header`
+  keys place your overrides at a higher number than the upstream layer's defaults.
 
 To inspect the fully expanded kas configuration and `local.conf` before building:
 

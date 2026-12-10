@@ -74,10 +74,52 @@ repos:
 machine: raspberrypi5
 ```
 
-The numbered prefixes on `local_conf_header` keys (e.g., `20_`, `30_`) control the
-order in which configuration snippets are written to `local.conf`. Higher numbers take
-precedence. Use a value higher than any upstream layer when you need a downstream
-override to win.
+## Configuration weights
+
+`kas` merges `local_conf_header` entries from all included fragments and writes them
+to `conf/local.conf` sorted alphabetically by key name. Because BitBake evaluates
+`local.conf` top-to-bottom, entries written later override earlier ones.
+
+`meta-moonforge` uses a two-digit numeric prefix (weighs) on every header key to control
+this order:
+
+| Weight      | Purpose                                       | Examples                             |
+| ----------- | --------------------------------------------- | ------------------------------------ |
+| `10_`       | Base distro defaults                          | `10_meta-moonforge-distro`           |
+| `20_`       | Standalone BSP, feature, and common fragments | `20_meta-moonforge-raspberrypi`      |
+| `30_`       | Composite layers built on features            | `30_meta-moonforge-rauc-raspberrypi` |
+| `40_`       | Downstream overrides to layers                | `40_meta-moonforge-rauc-raspberrypi` |
+| `50_`–`99_` | Other downstream overrides                    | `50_myproduct`                       |
+
+### Overriding vs replacing
+
+To override a variable, use a higher weight than the upstream fragment so its
+other defaults remain intact. For example, to override `OVERLAYFS_ETC_DEVICE` from
+`10_meta-moonforge-distro`:
+
+```yaml
+local_conf_header:
+  20_meta-moonforge-distro: |
+    OVERLAYFS_ETC_DEVICE = "/dev/mmcblk0p4"
+```
+
+To replace an entire block, reuse the exact same key (e.g., `10_meta-moonforge-distro`).
+This discards all other settings in the upstream block, so only do this *intentionally*.
+
+**Note:** Always use two-digit weights. Sorting is alphabetical, so `100_` would sort *before* `20_`.
+
+### Verifying the order
+
+To verify the merged kas configuration:
+
+```sh
+$ kas-container dump kas/your-image.yml
+```
+
+To inspect the generated local.conf directly:
+```sh
+$ kas-container shell kas/your-image.yml -c "cat conf/local.conf"
+```
 
 ## Layer dependencies
 

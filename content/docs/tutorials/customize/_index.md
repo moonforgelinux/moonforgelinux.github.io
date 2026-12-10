@@ -148,7 +148,7 @@ $ kas-container shell kas/derivative-image-base-raspberrypi5.yml
 $ cat conf/local.conf
 ```
 
-The *local.conf* file should include all of the configurations added under *local_conf_header* and be correctly sorted according to their numbered prefixes.
+The *local.conf* file should include all of the configurations added under *local_conf_header* and be correctly sorted according to their [configuration weights](../../layers/#configuration-weights).
 
 To reuse Moonforge's common kas fragments:
 
