@@ -49,7 +49,7 @@ Initialize a Moonforge project.
 ```
 moonforge init [-h] [-q] [--fatal-warnings] [--name NAME]
                [--machine MACHINE] [--feature FEATURE]
-               [--variable KEY=VALUE] [--vcs VCS]
+               [--variable KEY=VALUE] [--vcs VCS] [--bare]
                PATH
 ```
 
@@ -63,28 +63,36 @@ moonforge init [-h] [-q] [--fatal-warnings] [--name NAME]
 
 - `--name=NAME`: The project name.
 
-- `--machine=MACHINE`: The target machine. See `machine --list` for a list
-  of available machines.
+- `--machine=MACHINE`: The target machine. See the `machine` command for
+  how to obtain a list of available machines. You can only specify a single
+  target machine per image.
 
-- `--feature=FEATURE`: A feature to enable. See `feature --list` for a list
-  of available features. You can specify multiple features per project.
+- `--feature=FEATURE`: A feature to enable. See the `feature` command for
+  how to obtain a list of available features. You can specify multiple
+  features per image.
 
-- `--variable=KEY=VALUE`: Set a layer variable `KEY` to a given `VALUE`.
+- `--variable=KEY=VALUE`: Set a feature variable `KEY` to a given `VALUE`.
 
 - `--vcs=VCS`: Initializes the project directory using the given VCS. The
   available VCS are: `git` and `none`. By default, the project is
   initialized as a `git` repository.
+
+- `--bare`: Initializes the project directory without creating a derivative
+  distribution.
 
 - `PATH`: The path of the project to initialize. If unspecified, it will use
   the current directory.
 
 #### Description
 
-The `init` command initializes a Moonforge project at the given `PATH`. You
-can specify the target machine and the features for the project at
-initialization time; the `init` command will take care of defining the
-various kas files and the necessary repositories, as well as creating the
-distro layer for your Moonforge project.
+The `init` command initializes a Moonforge project at the given `PATH`, and
+creates a default image definition for it.
+
+You can specify the target machine and the features for the default image in
+the project at initialization time; the `init` command will take care of
+defining the various kas files and the necessary repositories, as well as
+creating the distro layer for your Moonforge project, unless the `--bare`
+option is specified.
 
 #### Examples
 
@@ -123,6 +131,81 @@ moonforge init \
   meta-derivative
 ```
 
+### `image`
+
+Manage image files
+
+#### Usage
+
+```
+moonforge image [-h] [-q] [--fatal-warnings]
+                --name NAME
+		ACTION
+                [--machine MACHINE] [--feature FEATURE]
+                [--variable KEY=VALUE]
+		[PATH]
+```
+
+#### Arguments
+
+- `-h`, `--help`: Show the help message and exit.
+
+- `-q`, `--quiet`: Suppress messages except warnings and errors.
+
+- `--fatal-warnings`: Turn warnings into errors.
+
+- `ACTION`: The action to perform.
+
+- `--name=NAME`: The image name.
+
+- `--machine=MACHINE`: The target machine. See the `machine` command for
+  how to obtain a list of available machines. You can only specify a single
+  target machine per image.
+
+- `--feature=FEATURE`: A feature to enable. See the `feature` command for
+  how to obtain a list of available features. You can specify multiple
+  features per image.
+
+- `--variable=KEY=VALUE`: Set a feature variable `KEY` to a given `VALUE`.
+
+#### Description
+
+The image command manages the image files for a Moonforge project.
+
+Each image can have a machine target and a set of features.
+
+#### Examples
+
+- Add a new image called 'variant':
+
+```
+moonforge image add --name=variant
+```
+
+- Add a new image for RaspberryPi 5 called 'devboard':
+
+```
+moonforge image add --name=devboard --machine raspberrypi5
+```
+
+- Add a new image for using the simple RAUC updater:
+
+```
+moonforge image add --name=updater --feature rauc-simple
+```
+
+- Remove the 'variant' image:
+
+```
+moonforge image remove --name=variant
+```
+
+- List all project images:
+
+```
+moonforge image list
+```
+
 ### `config`
 
 Configure the Moonforge CLI tool
@@ -130,7 +213,8 @@ Configure the Moonforge CLI tool
 #### Usage
 
 ```
-moonforge config [-h] [-q] [--fatal-warnings] [--project] [--user] ACTION [KEY] [VALUE]
+moonforge config [-h] [-q] [--fatal-warnings] [--project] [--user]
+          ACTION [KEY] [VALUE]
 ```
 
 #### Arguments
@@ -204,9 +288,9 @@ Build a Moonforge project.
 
 ```
 moonforge build [-h] [-q] [--fatal-warnings]
-                [--fragment FILE]
+                [--image NAME] [--fragment FILE]
 		[--runtime-args ARGS]
-		PATH
+		[PATH]
 ```
 
 #### Arguments
@@ -216,6 +300,8 @@ moonforge build [-h] [-q] [--fatal-warnings]
 - `-q`, `--quiet`: Suppress messages except warnings and errors.
 
 - `--fatal-warnings`: Turn warnings into errors.
+
+- `--image`: The name of the image to build.
 
 - `--fragment`: Additional kas fragment files.
 
@@ -247,29 +333,28 @@ The build artefacts are stored in the `build` directory.
 
 #### Examples
 
-- Build the project in the current directory:
+- Build the default image of the project in the current directory:
 
 ```
-moonforge build .
+moonforge build
 ```
 
-- Build the project in the Project/derivative directory:
+- Build the default image of the project in the `Project/derivative` directory:
 
 ```
 moonforge build Project/derivative
 ```
 
-- Build the project in the current directory, with an additional fragment:
+- Build the "test" image of the project in the current directory:
 
 ```
-moonforge build --fragment kas/common/debug.yml .
+moonforge build --image=test
 ```
 
-- Build the project in the current directory, passing an additional argument
-  to the container engine:
+- Build the default image of the project in the current directory, with an additional fragment:
 
 ```
-moonforge build --runtime-args="--device /dev/kvm" .
+moonforge build --fragment kas/common/debug.yml
 ```
 
 ### `shell`
@@ -279,7 +364,10 @@ Run a shell in the build environment of a Moonforge project.
 #### Usage
 
 ```
-moonforge shell [-h] [-q] [--fatal-warnings] [--fragment FILE] [--runtime-args RUNTIME_ARGS] PATH
+moonforge shell [-h] [-q] [--fatal-warnings]
+                [--image NAME] [--fragment FILE]
+		[--runtime-args RUNTIME_ARGS]
+		[PATH]
 ```
 
 #### Arguments
@@ -291,6 +379,8 @@ moonforge shell [-h] [-q] [--fatal-warnings] [--fragment FILE] [--runtime-args R
 - `--fatal-warnings`: Turn warnings into errors.
 
 - `--fragment`: Additional kas fragment files.
+
+- `--image`: The name of the image to use.
 
 - `--runtime-args`: Additional arguments for the container runtime.
 
@@ -320,32 +410,38 @@ The build artefacts are stored in the `build` directory.
 
 #### Examples
 
-- Run a shell for the project in the current directory:
+- Run a shell for the default image of the project in the current directory:
 
 ```
-moonforge shell .
+moonforge shell
 ```
 
-- Run a shell for the project in the Project/derivative directory:
+- Run a shell for the default image of the project in the Project/derivative directory:
 
 ```
 moonforge shell Project/derivative
 ```
 
-- Run a shell for the project in the current directory, with an additional fragment:
+- Run a shell for the "test" image of the project the current directory:
 
 ```
-moonforge shell --fragment kas/common/debug.yml .
+moonforge shell --image=test
+```
+
+- Run a shell for the default image of the project in the current directory, with an additional fragment:
+
+```
+moonforge shell --fragment kas/common/debug.yml
 ```
 
 ### `feature`
 
-Show feature information.
+Manage project features.
 
 #### Usage
 
 ```
-moonforge feature [-h] [-q] [--fatal-warnings] [--list] [features ...]
+moonforge feature [-h] [-q] [--fatal-warnings] ACTION [OPTION ...]
 ```
 
 #### Arguments
@@ -356,15 +452,49 @@ moonforge feature [-h] [-q] [--fatal-warnings] [--list] [features ...]
 
 - `--fatal-warnings`: Turn warnings into errors.
 
-- `--list`: List all the available features.
+- `ACTION`: The action to perform.
 
-- `features ...`: The features to inspect.
+- `OPTION ...`: The options for the given action.
 
 #### Description
 
-The `feature` command shows the information related to a Moonforge feature.
+The `feature` command manages Moonforge features.
 
-Each feature can be enabled when creating a derivative distribution.
+It can show the list of available features, as well as the details of each feature.
+
+It also can add and remove features to and from an image.
+
+#### Examples
+
+- List the available features:
+
+```
+moonforge feature list
+```
+
+- Show the details of the rauc-simple feature:
+
+```
+moonforge feature info rauc-simple
+```
+
+- Add the podman feature to the default image:
+
+```
+moonforge feature add podman
+```
+
+- Remove the docker feature from the test image:
+
+```
+moonforge feature remove --image=test docker
+```
+
+- Update the `RAUC_FORCE_REBOOT_ON_UPDATE` variable of the `rauc-simple` feature:
+
+```
+moonforge feature update rauc-simple --variable=RAUC_FORCE_REBOOT_ON_UPDATE=0
+```
 
 ### `machine`
 
@@ -373,7 +503,7 @@ Show machine information.
 #### Usage
 
 ```
-moonforge machine [-h] [-q] [--fatal-warnings] [--list] [machines ...]
+moonforge machine [-h] [-q] [--fatal-warnings] ACTION [OPTION ...]
 ```
 
 #### Arguments
@@ -384,12 +514,26 @@ moonforge machine [-h] [-q] [--fatal-warnings] [--list] [machines ...]
 
 - `--fatal-warnings`: Turn warnings into errors.
 
-- `--list`: List all available machines.
+- `ACTION`: The action to perform.
 
-- `machines ...`: The machines to inspect.
+- `OPTION ...`: The options for the given action.
 
 #### Description
 
 The `machine` command shows the information related to a target machine.
 
 Each machine can be enabled when creating a derivative distribution.
+
+#### Examples
+
+- List the available machines:
+
+```
+moonforge machine list
+```
+
+- Show the details of the raspberrypi5 machine:
+
+```
+moonforge machine info raspberrypi5
+```
