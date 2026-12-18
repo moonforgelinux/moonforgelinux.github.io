@@ -11,6 +11,15 @@ to quickly set up a derivative distribution that can be easily extended.
 
 ## Installation
 
+### From PyPI
+
+Moonforge is available on [PyPI](https://pypi.org/project/moonforge-cli/),
+and you can install it with `pip`:
+
+```sh
+$ pip install moonforge-cli
+```
+
 ### From GitHub
 
 Clone the [moonforge-cli](https://github.com/moonforgelinux/moonforge-cli) repository:
