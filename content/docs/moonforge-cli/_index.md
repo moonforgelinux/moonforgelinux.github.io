@@ -134,9 +134,9 @@ moonforge init \
 ```
 moonforge init \
   --name derivative \
-  --feature docker
+  --feature docker \
   --feature graphics-wpe \
-  --variable WAYLAND_COG_LAUNCH_URL=https://moonforgelinux.org
+  --variable WAYLAND_COG_LAUNCH_URL=https://moonforgelinux.org \
   meta-derivative
 ```
 
