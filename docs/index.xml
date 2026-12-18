@@ -3,17 +3,11 @@ uses the QEMU x86-64 target, so that you do not need any physical hardware to co
 it.&lt;/p>
 &lt;h2 id="1-install-prerequisites">1. Install prerequisites&lt;/h2>
 &lt;p>You need a Linux host with the following tools installed.&lt;/p>
-&lt;h3 id="docker-or-podman">Docker or Podman&lt;/h3>
-&lt;p>&lt;code>kas-container&lt;/code> uses a container engine to provide a hermetic Yocto build environment.
-Install either Docker or Podman:&lt;/p>
-&lt;pre tabindex="0">&lt;code># Fedora
-sudo dnf install docker
-sudo systemctl enable --now docker
-
-# Ubuntu
-sudo apt update &amp;amp;&amp;amp; sudo apt install docker.io
-sudo systemctl enable --now docker
-&lt;/code>&lt;/pre>&lt;p>If you prefer Podman (daemonless, no root required):&lt;/p></description></item><item><title>FAQ</title><link>https://www.moonforgelinux.org/docs/faq/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://www.moonforgelinux.org/docs/faq/</guid><description>&lt;h2 id="what-is-moonforge">What is Moonforge?&lt;/h2>
+&lt;h3 id="moonforge-cli">Moonforge-cli&lt;/h3>
+&lt;p>The &lt;code>moonforge&lt;/code> command line tool simplifies the initialization and build of
+a Moonforge project.&lt;/p>
+&lt;p>See the &lt;a href="./moonforge-cli/">&lt;code>moonforge&lt;/code> documentation&lt;/a> for installation
+instructions and the list of available commands.&lt;/p></description></item><item><title>FAQ</title><link>https://www.moonforgelinux.org/docs/faq/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://www.moonforgelinux.org/docs/faq/</guid><description>&lt;h2 id="what-is-moonforge">What is Moonforge?&lt;/h2>
 &lt;p>Moonforge is a set of well-maintained, composable Yocto layers that lets you assemble
 a custom, immutable, production-ready Linux OS for embedded devices or
 single-application environments. It is not a general-purpose Linux distribution and it
